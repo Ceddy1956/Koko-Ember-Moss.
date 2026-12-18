@@ -67,3 +67,4 @@ License and credits
 The app's interface text identifies the Koko character, Ember & Moss Sanctuary design, procedural artwork, audio synthesizer, and application code as dedicated to the public domain under CC0 1.0 Universal. Research datasets and derived resources are not automatically covered by CC0 and remain subject to their respective upstream licenses.
 Development status
 Koko is an evolving personal prototype. Features, dialogue behavior, dataset integrations, and privacy details may change between builds. This README describes the reviewed Koko 3.9 HTML build and should be updated alongside future releases.
+ 
