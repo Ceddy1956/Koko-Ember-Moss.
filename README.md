@@ -4,6 +4,7 @@
 Koko is a personal, browser-based grief-support and emotional-reflection chatbot presented in a cozy forest-campfire environment. It is designed to offer a gentle conversational space for users to express feelings, choose the kind of support they want, and engage with small comforting activities.
 Important: Koko is an experimental, supplementary emotional-support tool. It is not a therapist, medical service, crisis service, or replacement for professional mental-health care. Its responses may be inaccurate, incomplete, repetitive, or inappropriate. Do not rely on it for urgent or high-risk situations.
 
+
 Project goals
 - Create a calm, approachable space for emotional expression.
 - Make supportive conversation feel less clinical through a cozy companion and environment.
@@ -21,6 +22,7 @@ Features in the current prototype
 - Conversation controls: export the current conversation and clear the conversation.
 - PersonaChat retrieval library: loads a curated validation split online and caches it in IndexedDB for reuse in that browser, including offline use after successful caching.
 - Optional external AI backend: users may configure their own server endpoint for complex non-crisis messages. When enabled, the app may send the message, up to eight recent turns, and relevant saved details to that endpoint. The backend is not included with this HTML file.
+
 How to run
 1. Download or copy the Koko HTML file to your computer.
 2. Open it in a modern browser such as Chrome, Edge, or Firefox.
@@ -28,6 +30,7 @@ How to run
 4. An internet connection is needed for the first PersonaChat data load and for any configured remote backend.
 5. After PersonaChat has loaded and cached successfully, its cached examples may remain available in that browser offline.
 The project is currently a single-page HTML application with its interface, styles, and client-side JavaScript in one file.
+
 Privacy notes
 - Without a configured external backend, Koko's basic conversational processing runs in the browser.
 - The app states that chat messages are kept in the page session rather than saved as permanent chat history by default.
@@ -45,6 +48,7 @@ The app references or uses data-derived material from the following research res
 - MultiWOZ 2.2 — the app uses a compact schema-derived ontology and local state tracker, not the full dialogue corpus.
 - PersonaChat — a curated validation split is loaded from a pinned dataset mirror. PersonaChat is used as dialogue examples; the app says it filters persona biography statements rather than adopting fictional user biographies.
 Dataset licenses and redistribution requirements may differ. Keep attribution and license notices with the app, and consult upstream sources before publishing a build that embeds or downloads these resources.
+
 Known limitations
 - Koko uses a combination of rules, heuristics, emotion cues, context tracking, and retrieved dialogue examples; it does not understand users the way a human listener does.
 - Emotion detection and interpretation of ambiguous or indirect messages can be wrong.
