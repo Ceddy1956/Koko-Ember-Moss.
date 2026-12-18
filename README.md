@@ -1,174 +1,69 @@
 # kokoAI
 ## License & Attributions
 
-The **Ember & Moss Sanctuary** application code, procedural 2D artwork, Web Audio synthesizer, and the **Koko** character are dedicated to the public domain under **CC0 1.0 Universal** (see `LICENSE`).
-
-Core Features
-
-Koko is a zero-dependency, single-file web application that merges procedural graphics and custom audio synthesis with a privacy-first, empathetic conversational UI.
-
-Privacy-First State Management & Ethical Architecture
-
-Engineered to prioritize user safety and emotional well-being, the application utilizes a bifurcated memory model to prevent traumatic feedback loops commonly found in conversational agents:
-
-Local State Persistence: Non-sensitive user preferences (e.g., UI themes, routine configurations, benign identifiers) are securely stored via localStorage.
-
-Session-Bound Context: Volatile data, including emotional disclosures and trauma-related themes, are strictly confined to temporary memory and programmatically wiped upon page reload.
-
-Deterministic Safety Guardrails: A hardcoded interception layer (detectCrisisLanguage) preempts the standard AI processing pipeline. If self-harm or crisis language is detected, the application immediately drops character to surface the 988 Suicide & Crisis Lifeline.
-
-Zero-Dependency Procedural Rendering Engine
-
-High-Performance Canvas Loop: A custom HTML5 Canvas engine maintains a 60 FPS rendering cycle entirely without external game libraries or graphic dependencies.
-
-Real-Time Environmental Simulation: Features procedural weather cycles (clear, rain, snow, storm), continuous day/night transitions, and physics-driven particle systems (e.g., wind drift on sky lanterns).
-
-State-Driven Visuals: User interactions dynamically scale environment variables, such as fireIntensity, which mathematically alters flame rendering and particle emission rates.
-
-Procedural Web Audio Synthesizer
-
-Algorithmic Sound Generation: Operates entirely without static audio assets. All ambient audio is generated natively using the Web Audio API.
-
-State-Reactive Audio Context: Utilizes white noise buffers and dynamic bandpass filters to synthesize wind, rain, and campfire crackles that map proportionally to the visual state of the environment.
-
-Context-Aware Conversational Engine
-
-Heuristic Narrative Tracking: Employs regex-based continuity checks (isLikelyKokoFollowUp) to parse conversational fragments, allowing the engine to maintain narrative threads across multiple discrete user inputs.
-
-Therapeutic Framework Integration: Routes high-stress emotional domains (e.g., grief, burnout) through a programmed implementation of Hoppe's 6-stage active listening model (reflecting, clarifying, validating).
-
-Scalable Dataset Integration: Architected to interface with a 120k+ combined NLP dataset (ESConv, EmpatheticDialogues, GoEmotions). Includes highly compressed Base64 GZIP and array fallbacks to maintain deep emotional reasoning capabilities in offline or lightweight environments.
-
-Interactive Grounding & Wellness Mechanics
-
-Actionable UI Elements: Integrates tangible self-care tracking (hydration, medication, stretching) and interactive character commands directly into the core loop.
-
-Visual Grounding Exercises: Features a Safe Space overlay utilizing CSS/Canvas animations to guide users through the 5-4-3-2-1 anxiety reduction technique and box breathing.
-
-Proactive Engagement System: An autonomous background timer monitors user activity; if idle, the application triggers gentle, non-intrusive prompts related to hydration, breathing, or previously saved interests.
-
-Recent Architecture Updates
-
-Volatile State Decoupling: Completely decoupled stressEvents and themesRaised from persistent storage to enforce strict session-only emotional memory boundaries.
-
-Bounded Short-Term Memory: Implemented getRecentConversationContext() to maintain a rolling cache of the last 6 conversational turns, significantly reducing contextual hallucination and improving dialogue fluidity.
-
-Dynamic Prompt Injection: Upgraded the chooseGentleQuestion logic to actively weave identified conversational themes into the response string, transitioning from generic active listening to context-specific validation.
-
-Offline Data Compression: Embedded the EMNLP core dataset array and Base64 GZIP EmpatheticDialogues strings directly into the source file, eliminating external network dependencies for baseline emotional reasoning.
-
-oko 2.5 introduces improvements to conversational context, memory, emotional continuity, and response handling. This update focuses on making Koko better at following ongoing conversations, remembering relevant details, and maintaining a more natural, consistent companion experience.
-
-What's New
-
-1. Advanced Context Understanding
-
-Improved recognition of references such as "it," "that," "they," and "again."
-
-Uses up to eight recent conversation turns to help interpret follow-up messages.
-
-Introduces confidence-based reference resolution.
-
-Adds a lightweight knowledge graph to connect remembered entities and topics.
-
-2. Long-Term Conversational Memory
-
-Introduces optional, device-local memory.
-
-Can save general details such as preferences, interests, studies, projects, and goals.
-
-Allows users to review or clear saved details.
-
-Stores up to 12 conversational notes.
-
-3. Emotional Continuity
-
-Tracks recent emotional signals across conversations.
-
-Detects possible emotional changes, including lighter, heavier, or shifting emotional states.
-
-Uses emotional context to support conversational continuity.
-
-4. Natural Conversation Improvements
-
-Improves response variation and repetition management.
-
-Maintains the one-question-at-a-time approach.
-
-Includes adaptive response pacing.
-
-Improves conversational flow and acknowledgement handling.
-
-5. Multi-Topic Conversation Manager
-
-Supports multiple active conversation topics.
-
-Detects topic changes and helps maintain previous topic context.
-
-Connects conversation topics with the lightweight knowledge graph.
-
-Integrates MultiWOZ-based dialogue-state tracking.
-
-6. Intent Recognition
-
-Identifies conversational intentions such as listening, advice, information, humor, companionship, and needing space.
-
-Uses detected intent to help guide response selection.
-
-Prioritizes crisis-related safety handling.
-
-7. Response Quality Evaluation
-
-Evaluates responses for repetition, excessive length, multiple questions, invalidating language, topic drift, and persona consistency.
-
-Applies quality scoring to candidate responses.
-
-8. Automated Self-Testing
-
-Includes 307 deterministic logic checks.
-
-Tests reference resolution, multi-topic conversations, intent recognition, and response quality.
-
-Runs automatically when the page loads.
-
-Technical Notes
-
-Built with HTML, CSS, and JavaScript.
-
-Uses rule-based conversational logic and integrated dialogue datasets.
-
-Includes a compact, schema-derived MultiWOZ 2.2 ontology for dialogue-state tracking.
-
-Local memory uses browser storage and is optional.
-
-No external AI model is required for the built-in conversational systems.
-
-Known Limitations
-
-Koko is not a general-purpose large language model.
-
-Context interpretation and emotional tracking rely on heuristic and rule-based logic.
-
-Reference resolution may not always identify the user's intended meaning.
-
-Local memory is limited to the current browser/device environment.
-
-Automated self-tests do not guarantee performance in every real-world conversation
-
-Dataset Credits & Acknowledgements
-
-Koko's emotional reasoning and conversational routing are powered by several open-source academic datasets. The architecture utilizes these corpora to advance empathetic AI and structural active listening:
-
-ESConv (Emotional Support Conversation): (Liu et al., 2021) - Provides the foundational structure for Koko's counseling-style empathy and problem-exploration framework.
-
-EmpatheticDialogues: (Rashkin et al., 2019, Facebook AI Research) - Enables the engine to accurately recognize underlying emotional states and generate validating, context-appropriate responses.
-
-DailyDialog: (Li et al., 2017, EMNLP) - Supplies high-quality human conversational pairs to manage natural, everyday small talk when the user is not in distress.
-
-GoEmotions: (Demszky et al., 2020, Google Research) - Acts as the primary sensory engine for detecting and categorizing complex or mixed emotional signals across 27 distinct emotion categories.
-
-
-This project includes locally embedded retrieval examples from the following research datasets, which remain subject to their respective academic licenses:
-* **ESConv (Emotional Support Conversation):** Liu et al. (2021), *"Towards Emotional Support Dialog Systems"*, ACL. Licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
-* **EmpatheticDialogues:** Rashkin et al. (2019), *"Towards Empathetic Open-domain Conversation Models"*, ACL.
-* **DailyDialog:** Li et al. (2017), *"DailyDialog: A Manually Labelled Multi-turn Dialogue Dataset"*, IJCNLP
+Koko is a personal, browser-based grief-support and emotional-reflection chatbot presented in a cozy forest-campfire environment. It is designed to offer a gentle conversational space for users to express feelings, choose the kind of support they want, and engage with small comforting activities.
+Important: Koko is an experimental, supplementary emotional-support tool. It is not a therapist, medical service, crisis service, or replacement for professional mental-health care. Its responses may be inaccurate, incomplete, repetitive, or inappropriate. Do not rely on it for urgent or high-risk situations.
+
+Project goals
+- Create a calm, approachable space for emotional expression.
+- Make supportive conversation feel less clinical through a cozy companion and environment.
+- Offer user choice between listening, comfort, reflection, and distraction.
+- Explore context-sensitive, emotion-aware dialogue using dialogue examples and lightweight conversational logic.
+- Keep privacy controls visible and give users control over optional local memory and conversation data.
+Features in the current prototype
+- Koko companion and Forest Campfire setting with ambient visuals and cozy interactions.
+- Support preferences: Just listen, Comfort, Help me reflect, or A distraction.
+- Conversation and quick prompts for venting, daily-care check-ins, campfire activities, letters, and companion interactions.
+- Personality and emotion indicators in the interface.
+- Dialogue retrieval and rule-based response logic using research dialogue examples and heuristics. This is not a standalone large language model.
+- Conversation context handling intended to use recent turns to help interpret follow-ups.
+- Optional personal memory: users can opt in to saving general details, review them, and clear them. Memory is stored locally in the browser/device.
+- Conversation controls: export the current conversation and clear the conversation.
+- PersonaChat retrieval library: loads a curated validation split online and caches it in IndexedDB for reuse in that browser, including offline use after successful caching.
+- Optional external AI backend: users may configure their own server endpoint for complex non-crisis messages. When enabled, the app may send the message, up to eight recent turns, and relevant saved details to that endpoint. The backend is not included with this HTML file.
+How to run
+1. Download or copy the Koko HTML file to your computer.
+2. Open it in a modern browser such as Chrome, Edge, or Firefox.
+3. For the local dialogue experience, no separate installation is required.
+4. An internet connection is needed for the first PersonaChat data load and for any configured remote backend.
+5. After PersonaChat has loaded and cached successfully, its cached examples may remain available in that browser offline.
+The project is currently a single-page HTML application with its interface, styles, and client-side JavaScript in one file.
+Privacy notes
+- Without a configured external backend, Koko's basic conversational processing runs in the browser.
+- The app states that chat messages are kept in the page session rather than saved as permanent chat history by default.
+- If the user opts in, general details may be stored locally in that browser/device. Users can review or clear saved details.
+- PersonaChat examples are cached locally in IndexedDB after loading.
+- If an external backend is configured, complex non-crisis messages may be sent to that server along with up to eight recent conversation turns and relevant saved details. Review the server's privacy practices before connecting.
+- Do not enter passwords, identifying information, or highly sensitive personal details, especially on shared devices.
+- Browser-local storage is not the same as secure clinical data storage; users sharing a device or browser profile should take care.
+Research datasets and attribution
+The app references or uses data-derived material from the following research resources. Each source retains its own terms; verify the original dataset card, paper, and license before redistributing the app or any data.
+- ESConv — emotional-support conversation dataset; the app identifies it as CC BY-NC 4.0.
+- EmpatheticDialogues — empathetic conversation dataset.
+- DailyDialog / EMNLP DailyDialog — everyday multi-turn dialogue dataset.
+- GoEmotions — emotion-labeling research dataset; the app uses a derived lexical resource from supplied train/dev/test data.
+- MultiWOZ 2.2 — the app uses a compact schema-derived ontology and local state tracker, not the full dialogue corpus.
+- PersonaChat — a curated validation split is loaded from a pinned dataset mirror. PersonaChat is used as dialogue examples; the app says it filters persona biography statements rather than adopting fictional user biographies.
+Dataset licenses and redistribution requirements may differ. Keep attribution and license notices with the app, and consult upstream sources before publishing a build that embeds or downloads these resources.
+Known limitations
+- Koko uses a combination of rules, heuristics, emotion cues, context tracking, and retrieved dialogue examples; it does not understand users the way a human listener does.
+- Emotion detection and interpretation of ambiguous or indirect messages can be wrong.
+- Context tracking is limited and may lose track of long, complex, or multi-topic conversations.
+- Retrieved responses may not fit the user's exact situation and can sound repetitive or generic.
+- The system cannot reliably assess a person's mental-health condition or determine clinical risk.
+- Crisis keyword handling is not a dependable crisis assessment or emergency intervention.
+- The optional AI backend's quality, security, uptime, and privacy depend on the external server configured by the user.
+- The current HTML prototype has not, by itself, established clinical effectiveness or therapeutic benefit. Such claims would require appropriate research, ethical review, and validated evaluation.
+Responsible-use guidance
+- Treat Koko as a companion for reflection, not professional treatment.
+- Users should be free to stop, skip prompts, or choose distraction instead of discussing painful topics.
+- Avoid pressuring users to disclose personal grief details.
+- For  urgent danger or a crisis, contact local emergency services or a trusted person/professional directly; do not rely on chatbot responses.
+- If studying Koko with participants, obtain instructor/adviser guidance and appropriate ethics approval, informed consent, privacy protections, and a participant-safety plan.
+
+
+This is a future research direction, not a claim that the prototype has already been academically validated.
+License and credits
+The app's interface text identifies the Koko character, Ember & Moss Sanctuary design, procedural artwork, audio synthesizer, and application code as dedicated to the public domain under CC0 1.0 Universal. Research datasets and derived resources are not automatically covered by CC0 and remain subject to their respective upstream licenses.
+Development status
+Koko is an evolving personal prototype. Features, dialogue behavior, dataset integrations, and privacy details may change between builds. This README describes the reviewed Koko 3.9 HTML build and should be updated alongside future releases.
